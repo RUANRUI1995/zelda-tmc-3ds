@@ -62,24 +62,19 @@ cmake -S "${ROOT}/platform/3ds" -B "${BUILD}" \
   -DUPDATE_DEPS_ROOT="${UPDATE_DEPS_ROOT:-${DEVKITPRO}/portlibs/3ds}"
 cmake --build "${BUILD}" --parallel "${TMC3DS_JOBS:-$(nproc 2>/dev/null || echo 4)}"
 
-# A non-USA baseline is a different application, not an update of the USA one: it
-# gets its own UniqueId in the .rsf (matching TMC3DS_TITLE_ID in
-# source/app_paths_3ds.h) and its own package name, so both can be installed side
-# by side and neither updater can replace the other. The USA build keeps the
-# historical identity untouched.
+# A non-USA baseline plays a different ROM, but it is the same application: same
+# UniqueId (cia/tmc3ds.rsf, TMC3DS_TITLE_ID in source/app_paths_3ds.h) as upstream
+# and as the other baselines. Only the title and the package name say which
+# baseline a package was built for; installing one replaces the previous one. The
+# updater tells the packages apart by the asset's file name, not by the title ID.
 TITLE_SUFFIX=""
 PKG_SUFFIX=""
 RSF="${ROOT}/platform/3ds/cia/tmc3ds.rsf"
 if [[ "${REGION}" != "USA" ]]; then
   TITLE_SUFFIX=" (${REGION})"
   PKG_SUFFIX="-$(printf '%s' "${REGION}" | tr '[:upper:]' '[:lower:]')"
-  case "${REGION}" in
-    JP) UNIQUE_ID="0x5A22F" ;;
-    EU) UNIQUE_ID="0x5A230" ;;
-  esac
   RSF="${BUILD}/tmc3ds-${REGION}.rsf"
-  sed -e "s/UniqueId: 0x5A22E #/UniqueId: ${UNIQUE_ID} #/" \
-      -e "s/Title: \"Minish Cap 3DS\"/Title: \"Minish Cap 3DS (${REGION})\"/" \
+  sed -e "s/Title: \"Minish Cap 3DS\"/Title: \"Minish Cap 3DS (${REGION})\"/" \
       "${ROOT}/platform/3ds/cia/tmc3ds.rsf" > "${RSF}"
 fi
 

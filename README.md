@@ -90,8 +90,9 @@ sdmc:/3ds/Minish Cap 3DS/
    `.gba`. The ROM stays on the SD card and is never included in the CIA.
 
 If the folder has no ROM, the game reads the one in the original port's folder
-(`sdmc:/3ds/The Minish Cap 3DS/`) and offers once to copy its saves. The two applications can
-be installed side by side.
+(`sdmc:/3ds/The Minish Cap 3DS/`) and offers once to copy its saves. The fork installs under
+the upstream title ID, so it replaces the upstream port rather than sitting beside it; its data
+folder is its own, so neither ever touches the other's config or saves.
 
 The **European** ROM is recommended: it is the one used the most during development and
 testing, and it includes English. Expected ROM SHA-1 values:
@@ -112,13 +113,15 @@ booted with the wrong offsets.
 
 Two packages build from this tree:
 
-| Package | Baseline | Plays | Title ID |
-|---|---|---|---|
-| `Minish Cap 3DS` | USA (also plays Europe) | USA, Europe | `0x5A22E` |
-| `Minish Cap 3DS (JP)` | JP | clean Japan, Angel SP4 | `0x5A22F` |
+| Package | Baseline | Plays |
+|---|---|---|
+| `Minish Cap 3DS` | USA (also plays Europe) | USA, Europe |
+| `Minish Cap 3DS (JP)` | JP | clean Japan, Angel SP4 |
 
-They install side by side, share the ROM and save folder, and each can only update itself. Both
-are published with every release, and the updater only accepts the package of its own build. The
+Both use upstream's title ID `0x5A22D`: they are baselines of one application, so installing one
+replaces the other, and either replaces the upstream port. They share the ROM and save folder.
+Both are published with every release, and the updater picks its own package by the asset's file
+name. The
 JP package is built with `TMC3DS_REGION=JP`: CI produces it as the `tmc-3ds-packages-JP`
 artifact, and locally
 

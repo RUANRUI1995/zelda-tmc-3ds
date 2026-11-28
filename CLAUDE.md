@@ -108,12 +108,17 @@ one trailing lowercase letter; the three numbers still order the build, so
   --match` all ignore them. Never create a two-component tag.
 - The upstream version this fork is based on is `platform/3ds/upstream_version.txt`,
   shown next to ours (boot console, dumps, OPTIONS footer).
-- This fork installs as **its own application**: title ID `0x5A22E`
-  (`cia/tmc3ds.rsf`; upstream is `0x5A22D`), name "Minish Cap 3DS", data folder
-  `sdmc:/3ds/Minish Cap 3DS/` (`source/app_paths_3ds.h`). It never writes to the
-  upstream app's folder (`sdmc:/3ds/The Minish Cap 3DS/`), so both can be installed
-  side by side; it only reads the ROM there when ours has none and offers once to
-  copy its saves (`source/upstream_import_3ds.c`).
+- This fork installs as **the same application as upstream**: title ID `0x5A22D`
+  (`cia/tmc3ds.rsf`, `TMC3DS_TITLE_ID`), so installing it replaces the upstream port
+  instead of sitting beside it. Name "Minish Cap 3DS", data folder
+  `sdmc:/3ds/Minish Cap 3DS/` (`source/app_paths_3ds.h`) -- a folder of its own, not
+  upstream's `sdmc:/3ds/The Minish Cap 3DS/`, so the two never share config or saves.
+  It only reads the ROM there when ours has none and offers once to copy its saves
+  (`source/upstream_import_3ds.c`).
+- Every region baseline keeps that same title ID: a baseline is a ROM, not an app, so
+  the packages replace one another rather than accumulating. The updater tells them
+  apart by the asset's file name, and `build.sh` only changes the title and the
+  package name for a non-USA build.
 
 ### Releases (installer on GitHub)
 

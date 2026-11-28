@@ -2,9 +2,10 @@
 
 #include <stdbool.h>
 
-/* The upstream port's data folder (title 0x5A22D, "The Minish Cap 3DS"). This fork
- * never writes there; it only reads the ROM in place when its own folder has none,
- * and copies the saves once if the player agrees. */
+/* The upstream port's data folder ("The Minish Cap 3DS"). Both install under the same
+ * title ID (app_paths_3ds.h), so the folder is what keeps them apart: this fork never
+ * writes there. It only reads the ROM in place when its own folder has none, and
+ * copies the saves once if the player agrees. */
 #define UPSTREAM_APP_DIR "sdmc:/3ds/The Minish Cap 3DS"
 
 /* True when the question is due: no save of our own, saves in UPSTREAM_APP_DIR, and

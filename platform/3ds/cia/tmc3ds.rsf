@@ -8,7 +8,7 @@ RomFs:
 
 TitleInfo:
   Category: Application
-  UniqueId: 0x5A22E # not upstream's 0x5A22D: this fork installs as its own app
+  UniqueId: 0x5A22D # upstream's own: this fork replaces the upstream port, it does not sit beside it
 
 Option:
   UseOnSD: true
