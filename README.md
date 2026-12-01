@@ -1,5 +1,20 @@
 # The Minish Cap 3DS
 
+## 中文说明（本 Fork）
+
+本仓库是 [tinaut1986/zelda-tmc-3ds](https://github.com/tinaut1986/zelda-tmc-3ds) 的中文化 fork，提供两个安装包：
+
+- **USA 版**：适配美版 / 欧版 ROM（自动识别，含欧版内容回移植）。
+- **JP 版**：适配日版原版 ROM 与 **Angel Team SP4 汉化 ROM**。
+
+**游戏画面上的中文全部来自 ROM 本身**（JP 版由 SP4 补丁的自带字库渲染），端口不翻译、不覆盖上屏内容。端口负责的是**下屏中文界面**：内置 12×12 点阵字库，语言可在 **OPTIONS > LANGUAGE** 手动选择（EN/FR/DE/ES/IT/中文），也会跟随游戏内语言自动切换。
+
+存档仍在 `sdmc:/3ds/Minish Cap 3DS/`；从上游版本升级时，旧存档由上游自带的 `upstream_import_3ds.c` 接续，titleid 与上游一致。
+
+**版本规则**：仅当上游发布新版本 tag 时才发布 `vX.Y.Zc`（上游版本 + `c`）；上游只有普通提交时只合并、不发版。发布说明用英文——3DS 下屏控制台的 5×7 点阵字库没有 CJK 字形，中文会显示为空白。
+
+---
+
 Nintendo 3DS dual-screen port of *The Legend of Zelda: The Minish Cap*, aimed at smooth
 60 fps on both New 3DS and Old 3DS, a wide view that fills the top screen, and on-console
 tools for testing and debugging.
